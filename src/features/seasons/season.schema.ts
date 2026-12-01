@@ -15,6 +15,18 @@ export function isIsoDate(value: unknown): value is string {
   return Number.isFinite(Date.parse(value));
 }
 
+export function isCalendarDay(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T12:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function isTimeZone(value: unknown): value is string {
+  if (!isNonEmptyString(value)) return false;
+  try { new Intl.DateTimeFormat("en", { timeZone: value }); return true; }
+  catch { return false; }
+}
+
 function parseGame(value: unknown, expectedId: GameId, errors: string[]): GameSeasonData | null {
   const path = `games.${expectedId}`;
   if (!isObject(value)) { errors.push(`${path} must be an object`); return null; }
@@ -40,6 +52,10 @@ function parseGame(value: unknown, expectedId: GameId, errors: string[]): GameSe
     if (next.startDate !== undefined && next.startDate !== null && !isIsoDate(next.startDate)) errors.push(`${path}.nextSeason.startDate must be an ISO timestamp or null`);
     if (next.status !== "unknown" && !isIsoDate(next.startDate)) errors.push(`${path}.nextSeason.startDate is required for dated statuses`);
     if (next.status === "unknown" && next.startDate != null) errors.push(`${path}.nextSeason.startDate must be null when status is unknown`);
+    if (next.announcedStart != null) {
+      if (!isObject(next.announcedStart) || !isCalendarDay(next.announcedStart.date) || !isTimeZone(next.announcedStart.timeZone)) errors.push(`${path}.nextSeason.announcedStart must contain a valid calendar day and timezone`);
+      if (next.status !== "unknown" || next.startDate != null || !isNonEmptyString(next.title)) errors.push(`${path}.nextSeason.announcedStart requires a title and unknown exact launch time`);
+    }
   }
 
   return errors.some((error) => error.startsWith(path)) ? null : value as unknown as GameSeasonData;

@@ -2,7 +2,7 @@ const seasonWords = /\b(season|league|ladder|cycle|launch|release|update|expansi
 
 export function isSeasonAnnouncement(title) {
   // A word boundary after ':' does not match the usual following space.
-  return /\b(?:season|league|ladder|cycle)\b|\bPath of Exile(?: [12])?:/i.test(title);
+  return /\b(?:season|league|ladder|cycle)\b|\bPath of Exile(?: [12])?(?::| (?:Full Release|Fully Releases)\s+on\b)/i.test(title);
 }
 
 export function plainText(value) {

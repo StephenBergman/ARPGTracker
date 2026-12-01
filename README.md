@@ -31,7 +31,7 @@ Locally built installers do not have a Windows publisher certificate and may sho
 - Drag the header to position the window. Your game, settings, and window position are remembered.
 - Closing the window keeps the app in the **system tray** beside the Windows clock. Use the tray icon to reopen it, or choose **Exit** to quit completely.
 
-Dates appear in your local timezone. **Confirmed**, **Estimated**, and **Unknown** labels distinguish available launch information. An unknown date has no countdown.
+Launch dates and times appear in your local timezone. **Confirmed**, **Estimated**, and **Unknown** labels distinguish available launch information. If only a calendar day has been announced, the app shows that day in the announced timezone with **Time TBA**, without inventing a countdown.
 
 ## Updates and offline use
 

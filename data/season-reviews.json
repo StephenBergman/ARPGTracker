@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-25T21:39:20.848Z",
+  "updatedAt": "2026-12-01T20:42:23.205Z",
   "reviews": [
     {
       "id": "e0a0fb278bd76c072ff70e340019cc413197d4196d10e7213f85075fea480efc",
@@ -125,7 +125,7 @@
       "reason": "No unambiguous season title",
       "discoveredAt": "2026-10-26T22:38:28.938Z",
       "baseline": "00f81b3dc486f7316981772635456871399ff6afb1b5f4dfbe58ba9cdaa0e55d",
-      "status": "pending"
+      "status": "superseded"
     },
     {
       "id": "6ac9c37482bcae58049c152ca15435b8969a1b7cf2f89acc937471bf061bacb7",
@@ -226,7 +226,32 @@
       "reason": "No unambiguous season title",
       "discoveredAt": "2026-11-25T21:39:20.848Z",
       "baseline": "00f81b3dc486f7316981772635456871399ff6afb1b5f4dfbe58ba9cdaa0e55d",
+      "status": "superseded"
+    },
+    {
+      "id": "a1ad4b6bb2a2d059f952c653b58504d6f39538c952350590f1f42bc548758223",
+      "gameId": "poe2",
+      "headline": "Path of Exile 2 Fully Releases on December 11!",
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1841579228679384",
+      "evidence": "Path of Exile 2 launches as a fully free-to-play action RPG on December 11 (PST)! Get your blades ready! The full release will introduce the Duelist, a long-awaited class revealed in a new trailer during gamescom’s Opening Night Live in Cologne. [previewyoutube=BwYNNQJO-AE;full][/previewyoutube] Whether you’re a new or returning player, sign up at [url=https://www.pathofexile2.com/register?utm_source=steam&utm_type=social&utm_placement=store_page&utm_market=en&utm_content=annoucement&utm_campaign=pre_register]pathofexile2.com/register[/url] to receive the latest release news and updates, as well as unlock exclusive milestone rewards on the road to launch. We can’t wait to welcome you to the full release of Path of Exile 2 on December 11!",
+      "evidenceHash": "aba550132cfd5f2275802106b270506617132a646ac02caed8d63d6b662cda57",
+      "reason": "No unambiguous season title",
+      "discoveredAt": "2026-12-01T20:42:23.205Z",
+      "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
       "status": "pending"
+    },
+    {
+      "id": "eedab2a117497ab4e65155347f0e445428ab3bda9bcff32385d299304ac916f6",
+      "gameId": "diablo4",
+      "headline": "Hunt the Death Cult in Season of Death Awakening",
+      "source": "https://news.blizzard.com/en-us/article/24268702/hunt-the-death-cult-in-season-of-death-awakening",
+      "evidence": "Hunt the Death Cult in Season of Death Awakening — Diablo IV — Blizzard News Blizzard News Diablo IV Hunt the Death Cult in Season of Death Awakening Hunt the Death Cult in Season of Death Awakening Blizzard Entertainment The Age of Hatred has ended and the veil of death looms over Sanctuary. On June 30 , at 10:00 a.m. PDT , Season of Death Awakening descends in the wake of Mephisto’s defeat. Seek out Pandemonium Ruptures, try out new builds and supercharge favorites with Mythic Uniques 3.0, ascend the newly released Tower and Leaderboards to earn new rewards, and",
+      "evidenceHash": "d939d9814f16bba7623311a02d400227ed2d7bcb24debb616bea055001bf9a2d",
+      "reason": "Launch time is missing, ambiguous, or has an unclear year/timezone",
+      "discoveredAt": "2026-12-01T20:42:23.205Z",
+      "baseline": "25cd070ccd99d217ee0875d27772f474fa638642a700e756e51bc424820b184e",
+      "status": "pending",
+      "suggestedTitle": "Season of Death Awakening"
     }
   ]
 }

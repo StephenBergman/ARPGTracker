@@ -22,6 +22,8 @@ export interface NextSeason {
   title?: string | null;
   startDate?: string | null;
   status: SeasonDateStatus;
+  /** Official calendar day when the exact launch time is still unknown. */
+  announcedStart?: { date: string; timeZone: string } | null;
 }
 
 export interface GameSeasonData {

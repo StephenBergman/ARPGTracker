@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
-import { formatCalendarDate, formatRelativeDuration, getSeasonProgress, getTimeSince, getTimeUntil } from "./season.utils";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { formatAnnouncedStart, formatCalendarDate, formatCalendarDateTime, formatRelativeDuration, getSeasonProgress, getTimeSince, getTimeUntil } from "./season.utils";
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe("season date utilities", () => {
   const now = Date.parse("2026-03-08T06:30:00Z");
@@ -26,5 +28,23 @@ describe("season date utilities", () => {
 
   it("formats the largest meaningful duration unit", () => {
     expect(formatRelativeDuration(getTimeUntil("2026-03-09T08:32:03Z", now))).toBe("1 day");
+  });
+
+  it.each([
+    ["America/New_York", /12:30.*PM.*EST/, /12:30.*PM.*EDT/],
+    ["America/Los_Angeles", /9:30.*AM.*PST/, /9:30.*AM.*PDT/],
+    ["Europe/Paris", /6:30.*PM/, /6:30.*PM/],
+  ])("displays UTC launch instants in the user's timezone %s", (zone, winter, summer) => {
+    vi.stubEnv("TZ", zone);
+    expect(formatCalendarDateTime("2026-12-01T17:30:00Z", "en-US")).toMatch(winter);
+    expect(formatCalendarDateTime("2026-07-15T16:30:00Z", "en-US")).toMatch(summer);
+    expect(formatCalendarDateTime("invalid")).toBeNull();
+  });
+
+  it("preserves a day-only Pacific announcement rather than converting a fabricated midnight", () => {
+    vi.stubEnv("TZ", "Pacific/Auckland");
+    expect(formatAnnouncedStart({ date: "2026-12-11", timeZone: "America/Los_Angeles" }, "en-US")).toBe("December 11, 2026 (Pacific Time)");
+    expect(formatAnnouncedStart({ date: "2026-02-30", timeZone: "America/Los_Angeles" })).toBeNull();
+    expect(formatAnnouncedStart({ date: "2026-12-11", timeZone: "invalid" })).toBeNull();
   });
 });

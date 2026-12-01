@@ -44,4 +44,18 @@ describe("validateSeasonDataset", () => {
     const data: unknown = { ...structuredClone(bundled), games: { ...structuredClone(bundled.games), poe: { ...structuredClone(bundled.games.poe), nextSeason: { status: "maybe" } } } };
     expect(validateSeasonDataset(data).success).toBe(false);
   });
+
+  it("validates date-only announcements without requiring an invented timestamp", () => {
+    const withNext = (nextSeason: unknown) => ({ ...bundled, games: { ...bundled.games, poe2: { ...bundled.games.poe2, nextSeason } } });
+    const next = { title: "Conquerors of Wraeclast", startDate: null, status: "unknown", announcedStart: { date: "2026-12-11", timeZone: "America/Los_Angeles" } };
+    expect(validateSeasonDataset(withNext(next)).success).toBe(true);
+    for (const invalid of [
+      { ...next, announcedStart: { ...next.announcedStart, date: "2026-02-30" } },
+      { ...next, announcedStart: { ...next.announcedStart, timeZone: "not-a-zone" } },
+      { ...next, announcedStart: "2026-12-11" },
+      { ...next, title: null },
+      { ...next, status: "confirmed" },
+      { ...next, startDate: "2026-12-11T00:00:00Z" },
+    ]) expect(validateSeasonDataset(withNext(invalid)).success).toBe(false);
+  });
 });

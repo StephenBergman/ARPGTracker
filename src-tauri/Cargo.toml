@@ -1,6 +1,6 @@
 [package]
 name = "arpg-seasons"
-version = "1.2.0"
+version = "1.2.1"
 description = "A lightweight Windows desktop widget for ARPG season countdowns"
 authors = ["Stephen"]
 edition = "2021"

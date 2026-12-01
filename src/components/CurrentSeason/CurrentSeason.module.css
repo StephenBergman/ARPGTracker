@@ -7,7 +7,7 @@
 .facts div { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
 .facts div + div { padding-left: 20px; }
 .facts span { font-size: 0.55rem; font-weight: 700; }
-.facts strong { overflow: hidden; color: var(--color-text); font: 500 0.82rem/1.35 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.facts strong { color: var(--color-text); font: 500 0.82rem/1.35 var(--font-ui); overflow-wrap: anywhere; }
 :global([data-placement="topCenter"]) .heading h1, :global([data-placement="bottomCenter"]) .heading h1 { font-size: 1.2rem; }
 :global([data-placement="topCenter"]) .facts, :global([data-placement="bottomCenter"]) .facts { gap: 10px; margin-top: 11px; }
 :global([data-placement="topCenter"]) .facts div, :global([data-placement="bottomCenter"]) .facts div { gap: 3px; }

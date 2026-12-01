@@ -1,3 +1,6 @@
+import { isCalendarDay } from "./season.schema";
+import type { NextSeason } from "./season.types";
+
 export interface DurationParts {
   totalMilliseconds: number;
   days: number;
@@ -46,6 +49,23 @@ export function formatCalendarDate(value: string | null | undefined, locale?: st
   const timestamp = parseTime(value);
   if (timestamp === null) return null;
   return new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric" }).format(timestamp);
+}
+
+export function formatCalendarDateTime(value: string | null | undefined, locale?: string): string | null {
+  const timestamp = parseTime(value);
+  if (timestamp === null) return null;
+  return new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(timestamp);
+}
+
+export function formatAnnouncedStart(value: NextSeason["announcedStart"], locale?: string): string | null {
+  if (!value || !isCalendarDay(value.date)) return null;
+  // A day has no unique UTC instant to convert. Preserve the publisher's date
+  // and label its timezone instead of presenting an arbitrary local midnight.
+  try {
+    const date = new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${value.date}T12:00:00Z`));
+    const zone = new Intl.DateTimeFormat(locale, { timeZone: value.timeZone, timeZoneName: "longGeneric" }).formatToParts(new Date(`${value.date}T12:00:00Z`)).find((part) => part.type === "timeZoneName")?.value;
+    return `${date} (${zone})`;
+  } catch { return null; }
 }
 
 export function formatRelativeDuration(duration: DurationParts): string {

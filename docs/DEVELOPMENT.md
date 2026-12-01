@@ -36,7 +36,7 @@ For a manually installable standard client, run `npm run package:windows` on Win
 
 The public GitHub README is intended for end users. Maintain installation guidance in `docs/INSTALL.md` and developer/reviewer instructions here.
 
-The current development release is version `1.2.0`; updater support was introduced in `1.1.0`. Run `npm run release:windows` on Windows to build the per-user NSIS installer and its Tauri updater signature. Set `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` in the current shell first; the script uses the private key at `%USERPROFILE%\.tauri\arpg-seasons-updater.key` unless `TAURI_SIGNING_PRIVATE_KEY` specifies another key. The release script copies the distributable installer and `.sig` file to the project root. The installer adds ARPG Seasons to the Windows installed-apps list and provides standard uninstall support without requiring administrator access.
+The current development release is version `1.2.1`; updater support was introduced in `1.1.0`. Run `npm run release:windows` on Windows to build the per-user NSIS installer and its Tauri updater signature. Set `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` in the current shell first; the script uses the private key at `%USERPROFILE%\.tauri\arpg-seasons-updater.key` unless `TAURI_SIGNING_PRIVATE_KEY` specifies another key. The release script copies the distributable installer and `.sig` file to the project root. The installer adds ARPG Seasons to the Windows installed-apps list and provides standard uninstall support without requiring administrator access.
 
 Release builds use the production icon set in `src-tauri/icons` and embed the ARPG Seasons product name, version, description, publisher, and copyright metadata. Builds are unsigned until a Windows code-signing certificate is configured, so local test installations may show a SmartScreen warning.
 
@@ -79,6 +79,28 @@ Automatic extraction is deliberately conservative. It does not interpret every p
 **PoE 1 launch-time policy:** An explicit `Path of Exile:` or `Path of Exile 1:` release/play headline with a date and PST/PDT marker may use the maintainer-authorized fallback of **4 PM America/New_York** on that date (EST in winter, EDT in summer). The scanner publishes this time as `estimated`, never `confirmed`. This exception applies only to PoE 1, not PoE 2 or other games. Explicit launch times take precedence over the fallback, including when they differ; conflicting explicit announcements still require review. Estimated dates never automatically promote a season to current. No desktop/schema update is needed for this policy: existing clients already support estimated countdowns.
 
 The November 2026 Covens of Umbra update was missed upstream, rather than lost in the desktop cache: the public dataset still had an unknown next season while the monitor completed successfully. The announcement filter placed a word boundary after the colon in `Path of Exile:`, rejecting normal headlines followed by a space. Extraction also failed to trim `Releases` from season titles and required an explicit clock time absent from GGG's Steam release headline. Regression tests cover those formats, the PoE 1 time policy, DST, idempotence, and replacement by explicit official times. Publish the scanner changes and both JSON datasets to `main` to deliver this repair to installed clients; an application release is unnecessary.
+
+### December 2026 season repair (1.2.1)
+
+The monitor was running successfully but could not interpret the Diablo IV and PoE 2 announcements. Diablo IV's Tyrael article names prior seasons as well as its new season, describes launch as "Sanctuary starting", and uses regional `PT` rather than `PST`/`PDT`. The scanner now takes the season name from the headline, isolates the launch introduction from reward dates, and resolves `PT` with `America/Los_Angeles` on the launch day. UTC instants display in the user's local timezone, including the local time and timezone abbreviation. Repeated or nonexistent DST wall times still require review.
+
+PoE 2's **Full Release on December 11 PST** headline lacked the colon/season wording required by the old filter. Its body names **Conquerors of Wraeclast Challenge League**, rather than using a `Path of Exile 2:` title. Both formats now have regression coverage. The official announcement supplies a calendar day but no hour; it is stored as:
+
+```json
+"nextSeason": {
+  "title": "Conquerors of Wraeclast",
+  "startDate": null,
+  "status": "unknown",
+  "announcedStart": {
+    "date": "2026-12-11",
+    "timeZone": "America/Los_Angeles"
+  }
+}
+```
+
+`announcedStart` is an optional, backwards-compatible schema-1 field for an official day with an unknown exact start time. Validate its calendar day and timezone. Expanded and compact modes show the day in its announced timezone with **Time TBA**. Without an hour, there is no unique instant to convert to a local day, count down to, or promote to current. A later precise announcement replaces this field with a confirmed UTC `startDate`. Older clients safely accept the data and show the upcoming title; install 1.2.1 for the day/time-TBA presentation and visible local launch times.
+
+The corrected datasets and scanner must be published to `main` for installed clients to receive them. This does not require a binary update for Diablo IV's new current season or PoE 2's announced title. A signed 1.2.1 release is needed to deliver the new display through the in-app application updater. The local installer is for manual installation and is separate from the signed release.
 
 Run `npm run seasons:check` for a dry run, or `npm run seasons:update` to write eligible updates locally. Both commands write `season-source-report.md`; neither pushes changes. The workflow saves this report as an artifact. After an automatic update, the scanner is idempotent and does not keep advancing timestamps for unchanged data.
 

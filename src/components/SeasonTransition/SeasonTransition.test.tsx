@@ -46,4 +46,18 @@ describe("league launch transition", () => {
     expect(markup).not.toContain("Next season has not been announced");
     expect(markup).not.toContain("NaN");
   });
+
+  it.each([false, true])("shows a date-only announcement without a countdown or rollover in compact=%s", (compact) => {
+    const nextSeason = { title: "Conquerors of Wraeclast", startDate: null, status: "unknown" as const, announcedStart: { date: "2000-12-11", timeZone: "America/Los_Angeles" } };
+    const markup = renderToStaticMarkup(compact
+      ? <CompactWidget season={{ ...season, nextSeason }} shortName="POE2" checkingForUpdate={false} onElapsed={() => {}} />
+      : <Countdown nextSeason={nextSeason} />);
+    expect(markup).toContain("December 11, 2000");
+    expect(markup).toContain("Pacific Time");
+    expect(markup).toContain("Time TBA");
+    expect(markup).not.toContain("not been announced");
+    expect(markup).not.toContain("launch time reached");
+    expect(markup).not.toContain("countdown");
+    expect(markup).not.toContain("NaN");
+  });
 });

@@ -13,6 +13,27 @@ class MemoryCache implements SeasonCache {
 const source = (value: unknown, shouldThrow = false): SeasonRemoteSource => ({ fetch: async () => { if (shouldThrow) throw new Error("offline"); return value; } });
 
 describe("SeasonService", () => {
+  it("refreshes the missed Diablo and PoE 2 announcements and retains them offline", async () => {
+    const old = structuredClone(bundled) as SeasonDataset;
+    old.updatedAt = "2026-11-14T06:18:05Z";
+    old.games.diablo4.currentSeason = { id: "d4-previous", title: "Season of Hell's Legacy", startDate: "2026-09-15T16:30:00Z" };
+    old.games.poe2.nextSeason = { title: null, startDate: null, status: "unknown" };
+    const published = structuredClone(old);
+    published.updatedAt = "2026-12-01T20:00:00Z";
+    published.games.diablo4.currentSeason = { id: "d4-tyrael", title: "Season of Tyrael’s Gambit", startDate: "2026-12-01T17:30:00Z" };
+    published.games.poe2.nextSeason = { title: "Conquerors of Wraeclast", startDate: null, status: "unknown", announcedStart: { date: "2026-12-11", timeZone: "America/Los_Angeles" } };
+    const cache = new MemoryCache(old);
+    const service = new SeasonService(cache, source(published), old);
+    const result = await service.refresh((await service.loadLocal()).data);
+    expect(result.origin).toBe("remote");
+    expect(result.data.games.diablo4.currentSeason.title).toBe("Season of Tyrael’s Gambit");
+    expect(result.data.games.poe2.nextSeason.title).toBe("Conquerors of Wraeclast");
+    expect(result.data.games.poe2.nextSeason.announcedStart?.date).toBe("2026-12-11");
+    const offline = await new SeasonService(cache, source(null, true), old).resolve();
+    expect(offline.origin).toBe("cache");
+    expect(offline.data).toEqual(result.data);
+  });
+
   it("refreshes an unknown PoE season from the published estimated launch without reinstalling", async () => {
     const old = structuredClone(bundled) as SeasonDataset;
     old.updatedAt = "2026-10-31T05:37:33.139Z";

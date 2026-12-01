@@ -209,3 +209,78 @@ test("uses explicit PoE 1 clock times and does not confuse a reveal time with la
   assert.equal(reveal.update?.startDate, "2026-11-13T21:00:00Z");
   assert.equal(reveal.update?.status, "estimated");
 });
+
+test("converts regional Pacific time using the launch day's DST rules", () => {
+  const scan = new Date("2026-12-01T20:00:00Z");
+  for (const [text, expected] of [
+    ["December 1, 2026 at 9:30 a.m. PT", "2026-12-01T17:30:00Z"],
+    ["July 15, 2026 at 9:30 a.m. PT", "2026-07-15T16:30:00Z"],
+    ["March 14, 2027 at 2:30 a.m. PT", null],
+    ["November 1, 2026 at 1:30 a.m. PT", null],
+  ]) assert.equal(parseLaunchDate(text, "2026-11-24T19:31:11Z", scan), expected, text);
+});
+
+const tyrael = {
+  title: "Advance the War Against Death in Season of Tyrael’s Gambit",
+  link: "https://news.blizzard.com/en-us/article/24316979/advance-the-war-against-death-in-season-of-tyraels-gambit",
+  published: "2026-11-24T19:31:11Z",
+  body: `<p>With the continuing threat posed by the Úllo Sar death cult, you’ll join Tyrael in a redoubled effort in the war to thwart their takeover of Sanctuary starting December 1, 2026 at 9:30 a.m. PT.</p>
+    <p>In Season of Death Awakening, the Corrupted Reaper terrorized Sanctuary. In Season of Tyrael’s Gambit, she brings reinforcements.</p>
+    <p>Features from Season of Hell’s Legacy carry forward.</p>
+    <p>When Season of Tyrael’s Gambit launches, earn a cosmetic from December 1 to December 15 at 11:00 am PT.</p>`,
+};
+
+test("extracts Tyrael's launch without confusing past seasons or reward dates", () => {
+  const result = extractSeasonUpdate("diablo4", tyrael, new Date("2026-12-01T20:00:00Z"));
+  assert.equal(result.update?.title, "Season of Tyrael’s Gambit", result.reason);
+  assert.equal(result.update?.startDate, "2026-12-01T17:30:00Z");
+  const input = structuredClone(original);
+  input.games.diablo4.currentSeason = { id: "previous", title: "Season of Hell's Legacy", startDate: "2026-09-15T16:30:00Z" };
+  input.games.diablo4.nextSeason = { title: null, startDate: null, status: "unknown" };
+  const before = applySeasonUpdates(input, "diablo4", [result.update], new Date("2026-11-30T20:00:00Z"));
+  assert.equal(before.dataset.games.diablo4.nextSeason.status, "confirmed");
+  const after = applySeasonUpdates(before.dataset, "diablo4", [result.update], new Date("2026-12-01T20:00:00Z"));
+  assert.equal(after.dataset.games.diablo4.currentSeason.title, result.update.title);
+  assert.equal(after.dataset.games.diablo4.nextSeason.status, "unknown");
+  assert.deepEqual(applySeasonUpdates(after.dataset, "diablo4", [result.update], new Date("2026-12-02T20:00:00Z")).changed, []);
+});
+
+const fullRelease = {
+  title: "Path of Exile 2 Full Release on December 11 PST",
+  body: "[p]Path of Exile 2 fully releases on December 11![/p][p]In the Conquerors of Wraeclast Challenge League, join Varek and his mercenaries and conquer Wraeclast![/p]",
+  published: "2026-11-06T23:00:25Z",
+  link: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643347683",
+};
+
+test("detects the PoE 2 full release and preserves the announced day without inventing an hour", async () => {
+  const { isSeasonAnnouncement } = await import("./season-source-parser.mjs");
+  assert.equal(isSeasonAnnouncement(fullRelease.title), true);
+  const scan = new Date("2026-12-01T20:00:00Z");
+  const result = extractSeasonUpdate("poe2", fullRelease, scan);
+  assert.equal(result.update?.title, "Conquerors of Wraeclast", result.reason);
+  assert.equal(result.update?.startDate, null);
+  assert.deepEqual(result.update?.announcedStart, { date: "2026-12-11", timeZone: "America/Los_Angeles" });
+  const input = structuredClone(original);
+  input.games.poe2.currentSeason = { id: "poe2-forbidden-rites", title: "Forbidden Rites", startDate: "2026-09-04T20:00:00Z" };
+  input.games.poe2.nextSeason = { title: null, startDate: null, status: "unknown" };
+  const applied = applySeasonUpdates(input, "poe2", [result.update], scan);
+  assert.deepEqual(applied.dataset.games.poe2.currentSeason, input.games.poe2.currentSeason);
+  assert.equal(applied.dataset.games.poe2.nextSeason.status, "unknown");
+  assert.equal(validateSeasonDataset(applied.dataset).success, true);
+  assert.deepEqual(applySeasonUpdates(applied.dataset, "poe2", [result.update], scan).changed, []);
+  const late = applySeasonUpdates(applied.dataset, "poe2", [result.update], new Date("2026-12-12T20:00:00Z"));
+  assert.deepEqual(late.dataset.games.poe2.currentSeason, input.games.poe2.currentSeason);
+  const precise = { ...result.update, startDate: "2026-12-11T19:00:00Z", status: "confirmed" };
+  const upgraded = applySeasonUpdates(applied.dataset, "poe2", [result.update, precise], scan);
+  assert.equal(upgraded.dataset.games.poe2.nextSeason.startDate, precise.startDate);
+  assert.equal(upgraded.dataset.games.poe2.nextSeason.status, "confirmed");
+  assert.equal(upgraded.dataset.games.poe2.nextSeason.announcedStart, undefined);
+});
+
+test("keeps malformed or conflicting PoE 2 launch days out of automatic updates", () => {
+  for (const title of [
+    "Path of Exile 2 Full Release on February 30, 2027 PST",
+    "Path of Exile 2 Full Release on December 11 PST and December 12 PST",
+    "Path of Exile 2 Full Release Preview on December 11 PST",
+  ]) assert.equal(extractSeasonUpdate("poe2", { ...fullRelease, title }, new Date("2026-12-01T20:00:00Z")).update, undefined, title);
+});

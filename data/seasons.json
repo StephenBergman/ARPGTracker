@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-14T06:18:05.228Z",
+  "updatedAt": "2026-12-01T20:42:23.205Z",
   "games": {
     "poe": {
       "gameId": "poe",
@@ -29,20 +29,24 @@
         "endDate": null
       },
       "nextSeason": {
-        "title": null,
+        "title": "Conquerors of Wraeclast",
         "startDate": null,
-        "status": "unknown"
+        "status": "unknown",
+        "announcedStart": {
+          "date": "2026-12-11",
+          "timeZone": "America/Los_Angeles"
+        }
       },
-      "source": "https://www.youtube.com/watch?v=WMo3RYyr4vY",
-      "lastUpdated": "2026-09-28T20:40:00Z"
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643347683",
+      "lastUpdated": "2026-12-01T20:42:23.205Z"
     },
     "diablo4": {
       "gameId": "diablo4",
       "gameName": "Diablo IV",
       "currentSeason": {
-        "id": "d4-season-15-hells-legacy",
-        "title": "Season of Hell's Legacy",
-        "startDate": "2026-09-15T16:30:00Z",
+        "id": "diablo4-2026-12-01-season-of-tyrael-s-gambit",
+        "title": "Season of Tyrael’s Gambit",
+        "startDate": "2026-12-01T17:30:00Z",
         "endDate": null
       },
       "nextSeason": {
@@ -50,8 +54,8 @@
         "startDate": null,
         "status": "unknown"
       },
-      "source": "https://news.blizzard.com/en-us/article/24295394/celebrate-30-years-of-diablo-in-season-of-hell-s-legacy",
-      "lastUpdated": "2026-09-28T20:25:00Z"
+      "source": "https://news.blizzard.com/en-us/article/24316979/advance-the-war-against-death-in-season-of-tyraels-gambit",
+      "lastUpdated": "2026-12-01T20:42:23.205Z"
     },
     "lastEpoch": {
       "gameId": "lastEpoch",
