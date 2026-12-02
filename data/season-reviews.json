@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01T20:42:23.205Z",
+  "updatedAt": "2026-12-02T02:19:36.557Z",
   "reviews": [
     {
       "id": "e0a0fb278bd76c072ff70e340019cc413197d4196d10e7213f85075fea480efc",
@@ -252,6 +252,19 @@
       "baseline": "25cd070ccd99d217ee0875d27772f474fa638642a700e756e51bc424820b184e",
       "status": "pending",
       "suggestedTitle": "Season of Death Awakening"
+    },
+    {
+      "id": "937c538cdc129ca0a061c67c3d3b61384072d576b66d2580c97b0951852d98c3",
+      "gameId": "diablo4",
+      "headline": "Celebrate 30 Years of Diablo in Season of Hell's Legacy",
+      "source": "https://news.blizzard.com/en-us/article/24295394/celebrate-30-years-of-diablo-in-season-of-hell-s-legacy",
+      "evidence": "Celebrate 30 Years of Diablo in Season of Hell's Legacy — Diablo IV — Blizzard News Blizzard News Diablo IV Celebrate 30 Years of Diablo in Season of Hell's Legacy Celebrate 30 Years of Diablo in Season of Hell's Legacy Blizzard Entertainment 1 Comments Stay awhile and listen! — Deckard Cain Season of Hell's Legacy is the centerpiece of our 30th Anniversary celebration for Diablo – and what better way than to slay demons, hunt secrets, and bear the remnants of the Prime Evils. Follow the seasonal questline through a living history of Diablo's past games, refreshed and recreated for",
+      "evidenceHash": "812828368c195bd6d93c05fe80c66aaf58ede73d26bb3c6f98db88b2472eea0b",
+      "reason": "Launch time is missing, ambiguous, or has an unclear year/timezone",
+      "discoveredAt": "2026-12-02T02:19:36.557Z",
+      "baseline": "25cd070ccd99d217ee0875d27772f474fa638642a700e756e51bc424820b184e",
+      "status": "pending",
+      "suggestedTitle": "Season of Hell's Legacy"
     }
   ]
 }
