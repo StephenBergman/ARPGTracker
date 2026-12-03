@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02T02:19:36.557Z",
+  "updatedAt": "2026-12-03T07:11:45.522Z",
   "reviews": [
     {
       "id": "e0a0fb278bd76c072ff70e340019cc413197d4196d10e7213f85075fea480efc",
@@ -265,6 +265,19 @@
       "baseline": "25cd070ccd99d217ee0875d27772f474fa638642a700e756e51bc424820b184e",
       "status": "pending",
       "suggestedTitle": "Season of Hell's Legacy"
+    },
+    {
+      "id": "e2acb6fe3480ef0f9d337e87974dd62adf523cf3ab7042a945cf079180f9e034",
+      "gameId": "poe2",
+      "headline": "Path of Exile 2: Introducing the Infiltrator",
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567570392",
+      "evidence": "A master thief and covert operative, the Infiltrator specialises in meticulous planning, deception, and striking from the shadows. Unleash devastating combinations of poison and Chaos damage, or create an army of Shades. Put the stolen secrets of the past to work! Arm your traps with poisonous darts, create mechanical Totems, or enhance your armour with powerful Kalguuran magic. Take a look! [previewyoutube=XdfmZydfO0Y;full][/previewyoutube]",
+      "evidenceHash": "e96e92f8cfdf899f0d6f42e65ce3a3a59836fca59b13a1ae5a7555b7fe5d789c",
+      "reason": "Launch time is missing, ambiguous, or has an unclear year/timezone",
+      "discoveredAt": "2026-12-03T07:11:45.522Z",
+      "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
+      "status": "pending",
+      "suggestedTitle": "Introducing the Infiltrator"
     }
   ]
 }
