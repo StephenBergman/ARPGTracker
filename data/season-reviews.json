@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T20:46:46.148Z",
+  "updatedAt": "2026-12-07T08:02:54.051Z",
   "reviews": [
     {
       "id": "e0a0fb278bd76c072ff70e340019cc413197d4196d10e7213f85075fea480efc",
@@ -291,6 +291,18 @@
       "baseline": "1e00cd56445bbab535ff173756891887d5841d6d98813fc802408388df227571",
       "status": "pending",
       "suggestedTitle": "Ladder Season 15"
+    },
+    {
+      "id": "9efae66605a337c82699f83626e877f5183b3e92763c4017884629ace278d9d0",
+      "gameId": "poe2",
+      "headline": "Path of Exile 2: 1.0 Full Release FAQ",
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567585747",
+      "evidence": "With Path of Exile 2 fully releasing in just a few days, there are still some questions you might have about the launch. In this news post, we’ve gathered some information that might be useful to both new and existing players. [h2]When does the game fully launch?[/h2] Path of Exile 2 will fully release on Dec 11, 2026, 11:00 AM PST on all supported platforms, including a standalone PC client, Steam, Mac and Epic Games Store clients as well as Xbox Series and PlayStation 5. To give everyone more time to download the update, we will close the realm down",
+      "evidenceHash": "8695df8588842d9608b2a0937f6897e785031806e54147fd87bfa8a394e2c782",
+      "reason": "No unambiguous season title",
+      "discoveredAt": "2026-12-07T08:02:54.051Z",
+      "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
+      "status": "pending"
     }
   ]
 }
