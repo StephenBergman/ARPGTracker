@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T02:57:44.287Z",
+  "updatedAt": "2026-12-10T22:36:03.003Z",
   "reviews": [
     {
       "id": "e0a0fb278bd76c072ff70e340019cc413197d4196d10e7213f85075fea480efc",
@@ -329,6 +329,19 @@
       "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
       "status": "pending",
       "suggestedTitle": "New Shadow Themed Uniques"
+    },
+    {
+      "id": "3ce68e525d0fb7291ef5909fa18817196a0923df5f456fb29e28313265a74aeb",
+      "gameId": "poe2",
+      "headline": "Path of Exile 2: Item Names in English for International Clients",
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112948",
+      "evidence": "[p]One of the most frequent requests we've received from our international community is the ability to view item names in English while playing Path of Exile 2 in another language.[/p][p]With the Full Release, we're introducing an option to display item names and other in-game terminology in English while keeping the rest of the game in your preferred language.[/p][p]Whether you're looking up information or discussing items with the wider Path of Exile community, this option should make it much easier to find what you're looking for.[/p][p]Check out how it works in the video below![/p][previewyoutube=\"QMb8xzK6GP0;full\"][/previewyoutube][p]We hope this new feature makes it easier",
+      "evidenceHash": "1bde137d2e32f9321eda0ab2c47c66516e427dd3f9e0fc77caa41147aa791d1d",
+      "reason": "Launch time is missing, ambiguous, or has an unclear year/timezone",
+      "discoveredAt": "2026-12-10T22:36:03.003Z",
+      "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
+      "status": "pending",
+      "suggestedTitle": "Item Names in English for International Clients"
     }
   ]
 }
