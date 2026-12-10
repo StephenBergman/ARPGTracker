@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07T08:02:54.051Z",
+  "updatedAt": "2026-12-10T02:57:44.287Z",
   "reviews": [
     {
       "id": "e0a0fb278bd76c072ff70e340019cc413197d4196d10e7213f85075fea480efc",
@@ -303,6 +303,32 @@
       "discoveredAt": "2026-12-07T08:02:54.051Z",
       "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
       "status": "pending"
+    },
+    {
+      "id": "3baedffada5f122e43ef0f8602a4d95e5eeb3a6baa9b3eaa4046bc45b1b497e5",
+      "gameId": "poe2",
+      "headline": "Path of Exile 2: The Assassin Ascendancy",
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137112390",
+      "evidence": "[p]A master of Stealth and Darkness, the Assassin specialises in hunting down targets and unleashing deadly attacks from the shadows.[/p][p]Embrace your bloodlust with devastating chain attacks, vanish into the shadows to evade incoming danger, or strike a bargain with Prospero, exchanging the souls of your fallen enemies for powerful effects.[/p][previewyoutube=\"Tx7VaE47_Rc;full\"][/previewyoutube][p] [/p][p] [/p]",
+      "evidenceHash": "9e56939f563742b31fe2e44359f54a04e448e4cee13342f194adab10b546581d",
+      "reason": "Launch time is missing, ambiguous, or has an unclear year/timezone",
+      "discoveredAt": "2026-12-10T02:57:44.287Z",
+      "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
+      "status": "pending",
+      "suggestedTitle": "The Assassin Ascendancy"
+    },
+    {
+      "id": "8b759b53a39cbd50221918a197ed985e31f36c5aae0e183286157acba69aed54",
+      "gameId": "poe2",
+      "headline": "Path of Exile 2: New Shadow Themed Uniques",
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137111845",
+      "evidence": "[p]As we count down to the Full Release of Path of Exile 2, we're delving into the shadows to reveal three of the new Unique Items coming to Wraeclast. From elusive movement to deadly ambushes, these Uniques offer new ways to master the art of assassination and turn the darkness to your advantage. [/p][p align=\"start\"]Check out the Nightwalker, Fidelio, and Belmund's Bane! [/p][previewyoutube=\"EbDVFY13mvw;full\"][/previewyoutube]",
+      "evidenceHash": "ff158c3a150321e04a1e3ab5b7cbae23eebfd77a7da455acbe4277fdb9c84f2d",
+      "reason": "Launch time is missing, ambiguous, or has an unclear year/timezone",
+      "discoveredAt": "2026-12-10T02:57:44.287Z",
+      "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
+      "status": "pending",
+      "suggestedTitle": "New Shadow Themed Uniques"
     }
   ]
 }
