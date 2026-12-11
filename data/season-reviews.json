@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T22:36:03.003Z",
+  "updatedAt": "2026-12-11T14:59:54.950Z",
   "reviews": [
     {
       "id": "e0a0fb278bd76c072ff70e340019cc413197d4196d10e7213f85075fea480efc",
@@ -342,6 +342,19 @@
       "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
       "status": "pending",
       "suggestedTitle": "Item Names in English for International Clients"
+    },
+    {
+      "id": "f5ff5c93bf79270cc10cac98c13b753330cabf6e43a8a0b442a4e2f214e733be",
+      "gameId": "poe2",
+      "headline": "Path of Exile 2: The Fall of Innocence - 1.0 Release Cinematic",
+      "source": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137116544",
+      "evidence": "[p]The Fall of Innocence has set in motion a chain of events that will forever change the fate of Wraeclast. As darkness spreads across the land, the final chapters of an epic journey await.[/p][p]Discover the conclusion to the campaign, master two new playable classes, pledge your allegiance to one of three rival factions and lay siege to castles across the Atlas. [/p][previewyoutube=\"OMZWxGkBE2w;full\"][/previewyoutube][p][/p][p][/p][p][/p][p] [/p]",
+      "evidenceHash": "659080ec3077595a482888f89cd21a859a371fa4047bf5eb09c21fccb7b69a37",
+      "reason": "Launch time is missing, ambiguous, or has an unclear year/timezone",
+      "discoveredAt": "2026-12-11T14:59:54.950Z",
+      "baseline": "c88bbf30fdeb6ff403ae15f456185aa52a7bd9d5987715e462ab4736bbba8f61",
+      "status": "pending",
+      "suggestedTitle": "The Fall of Innocence - 1"
     }
   ]
 }
